@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: changedeck-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: changedeck
+      POSTGRES_PASSWORD: changedeck_secret
+      POSTGRES_DB: changedeck_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - changedeck_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U changedeck -d changedeck_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: changedeck-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://changedeck:changedeck_secret@postgres:5432/changedeck_db
+      SESSION_SECRET: changedeck_dev_session_secret_32_chars_at_least
+      ADMIN_EMAIL: admin@netops.local
+      ADMIN_PASSWORD: changedeck_admin_password
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  changedeck_pgdata:
