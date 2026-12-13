@@ -21,6 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: sharmasecureservicesusa/changedeck:latest
     container_name: changedeck-app
     restart: unless-stopped
     ports:

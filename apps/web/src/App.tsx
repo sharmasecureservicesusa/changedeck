@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Network, Server, GitPullRequest, CheckCircle2, AlertOctagon, Plus, ArrowRight } from "lucide-react";
+import { Network, CheckCircle2, Plus } from "lucide-react";
 
 export function App() {
   const [selectedChangeId, setSelectedChangeId] = useState<string | null>(null);

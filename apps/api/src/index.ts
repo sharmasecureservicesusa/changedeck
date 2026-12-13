@@ -213,7 +213,7 @@ app.get("/api/changes/:id", async (req, reply) => {
   const revs = await db.select().from(schema.changeRevisions).where(eq(schema.changeRevisions.changeId, id));
   const currentRev = revs.find(r => r.id === change.currentRevisionId) || revs[0];
 
-  let diffLines = [];
+  let diffLines: any[] = [];
   if (currentRev) {
     const [baseline] = await db.select().from(schema.deviceConfigSnapshots).where(eq(schema.deviceConfigSnapshots.id, currentRev.baselineSnapshotId));
     if (baseline) {
